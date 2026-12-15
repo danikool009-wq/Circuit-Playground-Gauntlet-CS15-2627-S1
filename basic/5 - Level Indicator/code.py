@@ -1,26 +1,22 @@
-"""Task Overview:
-The Circuit Playground Express in continuously checking its accelerometer values. There should be a deadzone for both x and y that ranges between -1 and 1 to indicate being level on that axis.
-    - If x > 1 then pixels 5-9 should light up red
-    - If x < 1 then pixels 0-4 should light up red
-    - If y > 1 then pixels 0-2 and 7-9 should light up red
-    - If y < 1 then pixels 2-7 should light up red
-    - If the Circuit Playground is in the deadzone for both x and y, all 10 pixels should light up green
-    - If the Circuit Playground is not in the deadzone, then it should also start a tone to indicate that it is not level
-"""
-
-from adafruit_circuitplayground.express import cpx
-
-# Setup code goes here
-# - Import libraries
-# - Set NeoPixel brightness
-# - Initialize variables
-# - Define functions
-# - And so on
+from adafruit_circuitplayground import cp
 
 while True:
-    # Looping code goes here
-    # - Checking for inputs
-    # - Processing data
-    # - Updating outputs
-    # - And so on
-    pass
+    x = cp.acceleration[0]
+    y = cp.acceleration[1]
+    cp.pixels.fill((0, 0, 0))
+
+    if x > 1:
+        cp.pixels[8] = (255, 0, 0)
+        cp.play_tone(440, 0.1)
+    elif x < -1:
+        cp.pixels[2] = (255, 0, 0)
+        cp.play_tone(330, 0.1)
+    elif y > 1:
+        cp.pixels[5] = (0, 0, 255)
+        cp.play_tone(520, 0.1)
+    elif y < -1:
+        cp.pixels[0] = (0, 0, 255)
+        cp.play_tone(260, 0.1)
+    else:
+        cp.pixels.fill((0, 255, 0))
+        cp.play_tone(880, 0.1)

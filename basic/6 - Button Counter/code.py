@@ -1,29 +1,22 @@
-"""Task Overview:
-Whenever the user presses Button A:
-    - Increase the count by 1
-Whenever the user presses Button B:
-    - Decrease the count by 1
-While the count is positive, the count should be represented with:
-    - A yellow neopixel lit up in the ones place value
-    - A red neopixel lit up in the tens place value
-    - A blue neopixel lit up in the hundreds place value
-    - If there is overlap, the color should appear as expected when those colors are mixed (ie: red and yellow make orange, blue and red make purple, blue and yellow make green, all 3 should make white in this case)
-Do not allow the count to be negative
-"""
+import random
+from adafruit_circuitplayground import cp
 
-from adafruit_circuitplayground.express import cpx
-
-# Setup code goes here
-# - Import libraries
-# - Set NeoPixel brightness
-# - Initialize variables
-# - Define functions
-# - And so on
+cp.pixels.brightness = 0.2
 
 while True:
-    # Looping code goes here
-    # - Checking for inputs
-    # - Processing data
-    # - Updating outputs
-    # - And so on
-    pass
+    if cp.shake(shake_threshold=15):
+        roll = random.randint(1, 6)
+        print(roll)
+
+        cp.pixels.fill((0, 0, 0))
+        cp.pixels[0] = (255, 255, 255)
+        if roll >= 2:
+            cp.pixels[1] = (255, 255, 255)
+        if roll >= 3:
+            cp.pixels[2] = (255, 255, 255)
+        if roll >= 4:
+            cp.pixels[3] = (255, 255, 255)
+        if roll >= 5:
+            cp.pixels[4] = (255, 255, 255)
+        if roll >= 6:
+            cp.pixels[5] = (255, 255, 255)
